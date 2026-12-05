@@ -14,19 +14,14 @@
  * }
  */
 class Solution {
-    // public TreeNode invertTree(TreeNode root) {
-    //     invert(root);
-    //     return root;
-    // }
-
     public TreeNode invertTree(TreeNode root) {
         if(root==null) return root;
         TreeNode node = root.left;
         root.left = root.right;
         root.right = node;
 
-        if(root.left!=null) root.left = invertTree(root.left);
-        if(root.right!=null) root.right = invertTree(root.right);
+        if(root.left!=null) invertTree(root.left);
+        if(root.right!=null) invertTree(root.right);
 
         return root;
     }
