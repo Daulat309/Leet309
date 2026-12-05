@@ -31,7 +31,7 @@ class Solution {
                 if(node.right!=null) q.offer(node.right);
             }
 
-            ls.add(new LinkedList<>(list));
+            ls.add(new ArrayList<>(list));
             flag = !flag;
         }
         return ls;
