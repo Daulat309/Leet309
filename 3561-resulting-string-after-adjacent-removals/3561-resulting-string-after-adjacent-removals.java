@@ -1,16 +1,22 @@
 class Solution {
     public String resultingString(String s) {
+        Stack<Character> st = new Stack<>();
         if(s.length()<2) return s;
-        StringBuilder sb = new StringBuilder(s);
+        st.push(s.charAt(0));
         int i = 1;
-        while(i<sb.length()){
-            if(Math.abs(sb.charAt(i)-sb.charAt(i-1))==1||((sb.charAt(i)=='a'&&sb.charAt(i-1)=='z')||(sb.charAt(i)=='z'&&sb.charAt(i-1)=='a'))){
-                sb.deleteCharAt(i);
-                sb.deleteCharAt(i-1);
-                if(i!=1) i--;
+        while(i<s.length()){
+            if (!st.isEmpty() && (Math.abs(st.peek() - s.charAt(i)) == 1 ||
+               (st.peek() == 'a' && s.charAt(i) == 'z') ||
+               (st.peek() == 'z' && s.charAt(i) == 'a'))) {
+               st.pop();
             }
-            else i++;
+            else st.push(s.charAt(i));
+            i++;
         }
-        return sb.toString();
+        StringBuilder sb = new StringBuilder();
+        while(!st.isEmpty()){
+            sb.append(st.pop());
+        }
+        return sb.reverse().toString();
     }
 }
