@@ -14,18 +14,16 @@
  * }
  */
 class Solution {
-
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        if(root==null) return false;
         if(isst(root, subRoot)) return true;
-        return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
+        if(root==null) return false;
+        return (isSubtree(root.left, subRoot))||(isSubtree(root.right, subRoot));
     }
 
-
-    public boolean isst(TreeNode p, TreeNode q){
+    public boolean isst(TreeNode p, TreeNode q) {
         if(p==null&&q==null) return true;
         if(p==null||q==null) return false;
         if(p.val!=q.val) return false;
-        return isst(p.left, q.left)&&isst(p.right, q.right);
+        return isst(p.left, q.left) && isst(p.right, q.right);
     }
 }
