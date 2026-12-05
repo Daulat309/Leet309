@@ -14,24 +14,24 @@
  * }
  */
 class Solution {
+    List<List<Integer>> ls = new ArrayList<>();
     public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> list = new ArrayList<>();
-        if(root==null) return list;
         Queue<TreeNode> q = new ArrayDeque<>();
-
+        if(root==null) return ls;
         q.offer(root);
 
         while(!q.isEmpty()){
-            int l = q.size();
-            List<Integer> ls = new ArrayList<>();
-            while(l-->0){
+            int s = q.size();
+            List<Integer> list = new ArrayList<>();
+            while(s-->0){
                 TreeNode node = q.poll();
-                ls.add(node.val);
+                list.add(node.val);
                 if(node.left!=null) q.offer(node.left);
                 if(node.right!=null) q.offer(node.right);
             }
-            list.add(ls);
+
+            ls.add(new ArrayList<>(list));
         }
-        return list;
+        return ls;
     }
 }
