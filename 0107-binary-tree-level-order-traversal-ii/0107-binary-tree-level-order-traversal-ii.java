@@ -14,21 +14,21 @@
  * }
  */
 class Solution {
+    List<List<Integer>> list = new LinkedList<>();
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
-        List<List<Integer>> list = new LinkedList<>();
         Queue<TreeNode> q = new ArrayDeque<>();
         if(root==null) return list;
         q.offer(root);
         while(!q.isEmpty()){
-            int l = q.size();
+            int s = q.size();
             List<Integer> ls = new ArrayList<>();
-            while(l-->0){
-                TreeNode p = q.poll();
-                ls.add(p.val);
-                if(p.left!=null) q.offer(p.left);
-                if(p.right!=null) q.offer(p.right);
+            while(s-->0){
+                TreeNode node = q.poll();
+                ls.add(node.val);
+                if(node.left!=null) q.offer(node.left);
+                if(node.right!=null) q.offer(node.right);
             }
-            list.addFirst(ls);
+            list.addFirst(new ArrayList<>(ls));
         }
         return list;
     }
