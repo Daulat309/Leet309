@@ -1,56 +1,41 @@
-class Pair {
-    String ss;
-    int cc;
+class wd{
+    String w;
+    int cnt;
 
-    Pair(String ss, int cc) {
-        this.ss = ss;
-        this.cc = cc;
+    wd(String w, int cnt){
+        this.w = w;
+        this.cnt = cnt;
     }
 }
-
 class Solution {
     public int ladderLength(String bw, String ew, List<String> wl) {
+        Queue<wd> q = new ArrayDeque<>();
+        HashSet<String> set = new HashSet<>();
+        int res = Integer.MAX_VALUE;
+        set.add(bw);
+        for(String s : wl) set.add(s);
 
-        HashSet<String> set = new HashSet<>(wl);
-
-        if (!set.contains(ew)) return 0;
-
-        Queue<Pair> q = new ArrayDeque<>();
-        q.offer(new Pair(bw, 1));
+        q.offer(new wd(bw, 1));
         set.remove(bw);
 
-        while (!q.isEmpty()) {
-
-            Pair p = q.poll();
-            String s = p.ss;
-            int ct = p.cc;
-
-            char[] arr = s.toCharArray();
-
-            for (int i = 0; i < s.length(); i++) {
-
-                char ch = arr[i];
-
-                for (char c = 'a'; c <= 'z'; c++) {
-
-                    if (ch == c) continue;
-
-                    arr[i] = c;
-                    String str = new String(arr);
-
-                    if (str.equals(ew))
-                        return ct + 1;
-
-                    if (set.contains(str)) {
-                        q.offer(new Pair(str, ct + 1));
-                        set.remove(str);
+        while(!q.isEmpty()){
+            wd word = q.poll();
+            String cur = word.w;
+            if(cur.equals(ew)) return word.cnt;
+            char[] c = cur.toCharArray();
+            for(int i = 0;i<c.length;i++){
+                char ch = c[i];
+                for(int j = 'a';j<='z';j++){
+                    c[i] = (char)j;
+                    String s = new String(c);
+                    if(set.contains(s)){
+                        q.offer(new wd(s, word.cnt+1));
+                        set.remove(s);
                     }
                 }
-
-                arr[i] = ch;
+                c[i] = ch;
             }
         }
-
         return 0;
     }
 }
