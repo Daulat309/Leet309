@@ -1,26 +1,25 @@
 class Solution {
-    public int trap(int[] hgt) {
-        int lmx = 0, rmx = 0;
-        int l = 0, r = hgt.length-1, wtr = 0;
-
-        while(l<=r){
-            if(hgt[l]<=hgt[r]){
-                if(lmx<=hgt[l]){
-                    lmx = hgt[l];
+    public int trap(int[] ht) {
+        int l = 0, r = ht.length-1;
+        int lmx = 0, rmx = 0, wtr = 0;
+        while(l<r){
+            if(ht[l]>=ht[r]){
+                if(rmx<=ht[r]){
+                    rmx = ht[r];
                 }
                 else{
-                    wtr += lmx - hgt[l];
-                }
-                l++;
-            }
-            else{
-                if(rmx<=hgt[r]){
-                    rmx = hgt[r];
-                }
-                else{
-                    wtr += rmx - hgt[r];
+                    wtr += rmx-ht[r];
                 }
                 r--;
+            }
+            else{
+                if(lmx<=ht[l]){
+                    lmx = ht[l];
+                }
+                else{
+                    wtr += lmx - ht[l];
+                }
+                l++;
             }
         }
         return wtr;
