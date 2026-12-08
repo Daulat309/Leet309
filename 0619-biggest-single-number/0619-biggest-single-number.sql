@@ -4,5 +4,5 @@ FROM (
     SELECT num
     FROM MyNumbers
     GROUP BY num
-    HAVING COUNT(num) = 1
+    HAVING COUNT(*) = 1
 ) AS temp;
